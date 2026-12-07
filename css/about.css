@@ -127,6 +127,43 @@
   .about-photos { grid-template-columns: 1fr; }
 }
 
+/* Collage */
+
+.collage { margin: 40px 0 0; }
+
+.collage-frame {
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #fff;
+  border: 1.5px solid var(--line);
+}
+
+.collage-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.collage figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 24px;
+  margin-top: 14px;
+}
+
+.collage-caption {
+  font-family: "Caveat", cursive;
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.story a.collage-link { font-weight: 600; }
+
 /* Values */
 
 .values {

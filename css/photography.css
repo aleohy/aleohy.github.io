@@ -1,0 +1,41 @@
+/* Photography — quiet, the photos do the talking */
+
+.page-photography {
+  --bg: #f8f7f3;
+  --accent: #ffe14d;
+}
+
+.photo-hero { padding: clamp(56px, 9vw, 112px) 0 clamp(32px, 5vw, 56px); }
+
+/* Masonry-style columns so each photo keeps its own shape */
+.photo-grid {
+  columns: 3 280px;
+  column-gap: 24px;
+  padding-bottom: clamp(56px, 8vw, 104px);
+}
+
+.shot {
+  break-inside: avoid;
+  margin: 0 0 24px;
+}
+
+.shot img,
+.shot-placeholder {
+  display: block;
+  width: 100%;
+  border-radius: 6px;
+}
+
+.shot-placeholder {
+  display: grid;
+  place-items: center;
+  background: #ebe8df;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.shot figcaption {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}

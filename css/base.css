@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Alexa Ong — shared styles
+   Alexa O. — shared styles
    Each page sets a theme via a class on <body> (see bottom of file).
    ========================================================================== */
 
@@ -73,6 +73,15 @@ h1, h2, h3 {
   border-bottom: 1px dashed rgba(17, 17, 17, 0.35);
   padding: 0 0.15em;
   border-radius: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .skip-link {
