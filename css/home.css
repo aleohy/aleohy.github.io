@@ -209,14 +209,15 @@
   fill: #111;
 }
 
-/* Touch screens can't hover, so keep the bubble and photo out of the way there */
-@media (hover: none) {
-  .hello-photo,
-  .hello-bubble-wrap { display: none; }
-  .human-link .human,
-  .human-link:hover .human,
-  .human-link:focus-visible .human { opacity: 1; }
-}
+/* Touch screens can't hover: js/main.js adds .is-greeting once the drawing is in view */
+.human-link.is-greeting .human { opacity: 0; }
+
+.human-link.is-greeting .hello-photo,
+.human-link.is-greeting .hello-bubble-wrap { opacity: 1; }
+
+.human-link.is-greeting .hello-bubble { transform: none; }
+
+.human-link.is-greeting .hello-bubble-wrap { transition-delay: 0.35s; }
 
 @media (prefers-reduced-motion: reduce) {
   .hello-bubble { transition: none; transform: none; }

@@ -90,3 +90,19 @@
   layout();
   window.addEventListener("resize", layout);
 })();
+
+// Home on phones: no hover, so the stick figure says hello once the drawing scrolls into view
+(function () {
+  var link = document.querySelector(".human-link");
+  if (!link || window.matchMedia("(hover: hover)").matches) return;
+  if (!("IntersectionObserver" in window)) { link.classList.add("is-greeting"); return; }
+  var seen = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        setTimeout(function () { link.classList.add("is-greeting"); }, 600);
+        seen.disconnect();
+      }
+    });
+  }, { threshold: 0.6 });
+  seen.observe(link);
+})();
