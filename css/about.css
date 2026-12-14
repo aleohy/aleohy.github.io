@@ -132,9 +132,7 @@
 .collage { margin: 40px 0 0; }
 
 .collage-frame {
-  aspect-ratio: 4 / 3;
-  display: grid;
-  place-items: center;
+  max-width: 420px;
   overflow: hidden;
   border-radius: 18px;
   background: #fff;
@@ -142,12 +140,13 @@
 }
 
 .collage-frame img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
 }
 
 .collage figcaption {
+  max-width: 420px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
