@@ -48,3 +48,45 @@
     current = null;
   });
 })();
+
+// Photography: masonry that reads left to right (photo 1, 2, 3 across the top row)
+(function () {
+  var grid = document.querySelector(".photo-grid");
+  if (!grid) return;
+  var shots = Array.prototype.slice.call(grid.querySelectorAll(".shot"));
+  var lastCount = 0;
+
+  function columnCount() {
+    var w = grid.clientWidth;
+    return w >= 880 ? 3 : w >= 560 ? 2 : 1;
+  }
+
+  function layout() {
+    var count = columnCount();
+    if (count === lastCount) return;
+    lastCount = count;
+    var cols = [];
+    var heights = [];
+    for (var i = 0; i < count; i++) {
+      var col = document.createElement("div");
+      col.className = "photo-col";
+      cols.push(col);
+      heights.push(0);
+    }
+    shots.forEach(function (shot) {
+      // Put each photo in the shortest column so far; ties go left
+      var target = 0;
+      for (var c = 1; c < count; c++) if (heights[c] < heights[target] - 0.01) target = c;
+      var img = shot.querySelector("img");
+      var ratio = img && img.getAttribute("width") ? img.getAttribute("height") / img.getAttribute("width") : 1;
+      heights[target] += ratio + 0.15; // 0.15 ≈ caption and gap
+      cols[target].appendChild(shot);
+    });
+    grid.innerHTML = "";
+    cols.forEach(function (col) { grid.appendChild(col); });
+    grid.classList.add("is-masonry");
+  }
+
+  layout();
+  window.addEventListener("resize", layout);
+})();

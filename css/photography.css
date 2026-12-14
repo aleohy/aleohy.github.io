@@ -51,3 +51,13 @@
 }
 
 .photo-grid { padding-bottom: 8px; }
+
+/* Left-to-right masonry, set up by js/main.js (falls back to CSS columns) */
+.photo-grid.is-masonry {
+  columns: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.photo-col { flex: 1; min-width: 0; }
