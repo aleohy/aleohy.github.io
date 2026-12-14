@@ -166,6 +166,13 @@
 
 .story a.collage-link { font-weight: 600; }
 
+.collage-note {
+  order: 3;
+  flex-basis: 100%;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
 /* Values */
 
 .values {
