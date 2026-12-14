@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Serif+Display&family=Inter+Tight:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css?v=2">
-  <link rel="stylesheet" href="css/home.css?v=3">
+  <link rel="stylesheet" href="css/home.css?v=4">
 </head>
 <body class="page-home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -138,14 +138,18 @@
                 </g>
                 <!-- On hover: the stick figure turns into me, and says hello -->
                 <image class="hello-photo" href="assets/alexa-hello.jpg" x="-54" y="-54" width="108" height="108" clip-path="url(#hello-clip)" preserveAspectRatio="xMidYMid slice"/>
-                <foreignObject class="hello-bubble-wrap" x="-470" y="-300" width="440" height="250" aria-hidden="true">
-                  <div xmlns="http://www.w3.org/1999/xhtml" class="hello-bubble">
-                    <span>hello!</span>
-                    <span lang="zh">欢迎来到我的网站。</span>
-                    <span lang="es">Encantada de conocerte.</span>
-                    <span lang="ar" dir="rtl">أنا من سنغافورة.</span>
-                  </div>
-                </foreignObject>
+                <g class="hello-bubble-wrap" aria-hidden="true">
+                  <g class="hello-bubble">
+                    <rect x="-473" y="-269" width="440" height="200" rx="30" fill="#111"/>
+                    <path d="M-80 -78L-36 -44L-112 -78Z" fill="#111" transform="translate(7 7)"/>
+                    <rect x="-480" y="-276" width="440" height="200" rx="30" fill="#fff" stroke="#111" stroke-width="3"/>
+                    <path d="M-82 -77.5L-36 -44L-114 -77.5" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+                    <text class="hello-hi" x="-454" y="-224">hello!</text>
+                    <text class="hello-line" x="-454" y="-180" lang="zh">欢迎来到我的网站。</text>
+                    <text class="hello-line" x="-454" y="-140" lang="es">Encantada de conocerte.</text>
+                    <text class="hello-line" x="-454" y="-100" lang="ar" direction="rtl" text-anchor="end">أنا من سنغافورة.</text>
+                  </g>
+                </g>
                 <path class="red-circle" d="M-14 -52C26 -60 66 -36 64 2C62 40 30 58 -4 56C-42 54 -66 28 -63 -6C-60 -34 -36 -52 -6 -54C4 -55 14 -57 22 -62"/>
                 <text class="human-label" x="-4" y="98" text-anchor="middle">that's me →</text>
               </g>
