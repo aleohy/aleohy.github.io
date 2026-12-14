@@ -27,7 +27,6 @@
   border-radius: 6px;
 }
 
-.shot img + img { margin-top: 8px; }
 
 .shot-placeholder {
   display: grid;
@@ -45,18 +44,6 @@
 
 .shot figcaption a { color: inherit; }
 
-.shot-title {
-  display: block;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.shot-story {
-  display: block;
-  margin-top: 6px;
-  font-size: 14px;
-  line-height: 1.55;
-}
 
 .photo-more {
   padding-bottom: clamp(56px, 8vw, 104px);
