@@ -318,3 +318,146 @@ html.about-motion[data-about-view="story"] .chapter:not(.is-in) .ph { opacity: 0
   .choice, .choice img { transition: none; }
   .choice:hover img { transform: none; }
 }
+
+/* ---------- Story helpers: chapter rail (left) and next arrow (bottom) ---------- */
+
+.story-rail, .story-next { display: none; }
+html[data-about-view="story"] .story-rail,
+html[data-about-view="story"] .story-next { display: block; }
+
+.story-rail {
+  --progress: 0;
+  position: fixed;
+  left: clamp(12px, 2vw, 32px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 25;
+}
+
+.story-rail ol {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* the track, and how much of it is filled */
+.story-rail ol::before,
+.story-rail ol::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 6px;
+  width: 2px;
+  height: calc(100% - 12px);
+  border-radius: 2px;
+  background: var(--line);
+}
+.story-rail ol::after {
+  background: var(--coral);
+  transform-origin: top;
+  transform: scaleY(var(--progress));
+  transition: transform 0.3s ease;
+}
+
+.story-rail a {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.rail-dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid #d9c6a8;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.story-rail a.is-past .rail-dot { border-color: var(--coral); background: var(--coral); }
+.story-rail a[aria-current="step"] { color: var(--ink); }
+.story-rail a[aria-current="step"] .rail-dot { border-color: var(--ink); background: var(--accent); transform: scale(1.25); }
+.story-rail a:hover { color: var(--ink); }
+.story-rail a:focus-visible { outline: 2px solid var(--coral); outline-offset: 4px; border-radius: 4px; }
+
+/* Titles only where there's room beside the content; otherwise dots, with the title on hover/focus */
+.rail-title {
+  background: rgba(251, 245, 234, 0.9);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+@media (max-width: 899px) {
+  .rail-title {
+    position: absolute;
+    left: 22px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    background: var(--ink);
+    color: #fff;
+    transition: opacity 0.15s;
+  }
+  .story-rail a:hover .rail-title,
+  .story-rail a:focus-visible .rail-title { opacity: 1; }
+}
+
+@media (max-width: 560px) {
+  .story-rail { left: 4px; }
+  .story-rail ol { gap: 14px; }
+  .rail-dot { width: 10px; height: 10px; }
+  .story-rail ol::before, .story-rail ol::after { left: 4px; }
+}
+
+.story-next {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: 25;
+  width: 52px;
+  height: 52px;
+  margin-left: -26px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: var(--accent);
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(120, 70, 20, 0.18);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.story-next:hover { transform: translateY(2px); }
+.story-next:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+html[data-about-view="story"] .story-next.is-hidden { opacity: 0; pointer-events: none; }
+html.about-motion[data-about-view="story"] .story-next span { display: inline-block; animation: cue 1.6s ease-in-out infinite; }
+
+@media (max-width: 560px) {
+  .story-next { width: 44px; height: 44px; margin-left: -22px; bottom: 14px; font-size: 19px; }
+}
+
+/* Make room for the rail: titles beside the story on computers, dots on phones */
+@media (min-width: 900px) {
+  html[data-about-view="story"] .about-views .container { padding-left: max(var(--gutter), 200px); }
+}
+@media (max-width: 899px) {
+  html[data-about-view="story"] .about-views .container { padding-left: max(var(--gutter), 34px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-rail ol::after, .rail-dot, .story-next { transition: none; }
+}
