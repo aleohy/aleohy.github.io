@@ -7,6 +7,8 @@
 
 .photo-hero { padding: clamp(56px, 9vw, 112px) 0 clamp(32px, 5vw, 56px); }
 
+.photo-lede { margin-top: clamp(18px, 2.5vw, 28px); }
+
 /* Masonry-style columns so each photo keeps its own shape */
 .photo-grid {
   columns: 3 280px;
