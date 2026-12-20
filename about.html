@@ -13,7 +13,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Serif+Display&family=Inter+Tight:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css?v=2">
-  <link rel="stylesheet" href="css/about.css?v=5">
+  <link rel="stylesheet" href="css/about.css?v=6">
+  <link rel="stylesheet" href="css/about-views.css?v=1">
+  <script>
+    /* Pick the view before the page draws, so returning visitors never see the entry screen flash */
+    (function () {
+      var root = document.documentElement, v = null;
+      try {
+        var q = new URLSearchParams(location.search).get("view");
+        v = (q === "story" || q === "text") ? q : localStorage.getItem("about-view");
+      } catch (e) {}
+      root.setAttribute("data-about-view", (v === "story" || v === "text") ? v : "entry");
+      if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) root.classList.add("about-motion");
+    })();
+  </script>
 </head>
 <body class="page-about">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -34,16 +47,52 @@
   </header>
 
   <main id="main">
-    <section class="page-hero about-hero">
-      <div class="container">
-        <div class="portrait">
-          <img src="assets/alexa-portrait.jpg" alt="Alexa O. laughing, in a white puff-sleeved shirt">
+    <!-- ENTRY SCREEN: shown the first time someone opens this page -->
+    <section class="about-entry page-hero" aria-labelledby="entry-title">
+      <div class="container entry-grid">
+        <div class="portrait entry-photo">
+          <img src="assets/about/entry-nyu.jpg" width="760" height="840" alt="Alexa in a white dress and pink scarf, smiling on the steps outside NYU with a green drink in hand">
         </div>
-
-        <div class="story">
+        <div class="entry-copy">
           <span class="eyebrow">About</span>
-          <h1 class="page-title">Hi, I'm Alexa! <span class="wave" aria-hidden="true">👋</span></h1>
+          <h1 class="page-title" id="entry-title">Hi, I'm Alexa! <span class="wave" aria-hidden="true">👋</span></h1>
+          <p class="entry-sub">A deliberate path to understand how different kinds of decision-makers think</p>
 
+          <p class="entry-ask" id="entry-ask">How would you like to get to know me?</p>
+          <div class="choices" role="group" aria-labelledby="entry-ask">
+            <div class="choice-wrap">
+              <a class="choice" href="about.html?view=story" data-view-choice="story" aria-describedby="hint-story">
+                <img src="assets/alexa-portrait.jpg" alt="" style="object-position: 50% 25%">
+                <span class="choice-label">Scroll the story <span aria-hidden="true">→</span></span>
+              </a>
+              <p class="choice-hint" id="hint-story">Chapter by chapter, with photos. About 2 minutes.</p>
+            </div>
+            <div class="choice-wrap">
+              <a class="choice" href="about.html?view=text" data-view-choice="text" aria-describedby="hint-text">
+                <img src="assets/about/choice-text.jpg" alt="" style="object-position: 50% 20%">
+                <span class="choice-label">Just the text <span aria-hidden="true">→</span></span>
+              </a>
+              <p class="choice-hint" id="hint-text">Everything on one page. About 1 minute.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SWITCH: pinned near the top once a view is open -->
+    <nav class="view-switch" aria-label="Choose how to read this page">
+      <a href="about.html?view=story" data-view-choice="story">Scroll the story</a>
+      <span class="view-switch-dot" aria-hidden="true">·</span>
+      <a href="about.html?view=text" data-view-choice="text">Just the text</a>
+    </nav>
+
+    <!-- THE STORY: one copy of the text, shown as "Scroll the story" or "Just the text".
+         Edit the words here once and both views change. -->
+    <article class="about-views story" aria-labelledby="views-title" tabindex="-1">
+      <header class="chapter chapter--cover">
+        <div class="container">
+          <span class="eyebrow">About</span>
+          <h1 class="page-title" id="views-title">Hi, I'm Alexa! <span class="wave" aria-hidden="true">👋</span></h1>
           <ul class="path" aria-label="Career path">
             <li>Strategy</li>
             <li class="arrow" aria-hidden="true">→</li>
@@ -52,30 +101,93 @@
             <li>Operations</li>
           </ul>
           <p class="path-note">A deliberate path to understand how different kinds of decision-makers think</p>
+          <p class="scroll-cue" aria-hidden="true">Scroll to begin <span>↓</span></p>
+        </div>
+      </header>
 
-          <p>I started working at 16 to pay for college and my own allowance, so I collected a lot of startup gigs (business analysis, content strategy), odd jobs (brand ambassador for Canon, unowned channel engagement), and side projects early on. That's how I figured out what I actually liked doing: analysis, closing deals, and meeting people from all walks of life and getting them to talk. Even with a full-time job, I was always experimenting with something. I'd rather fail than not try at all.</p>
+      <section class="chapter" aria-labelledby="ch1">
+        <div class="container chapter-inner">
+          <div class="chapter-text">
+            <h2 class="chapter-label" id="ch1"><span class="chapter-num">Chapter 1</span> Starting early</h2>
+            <p>I started working at 16 to pay for college and my own allowance, so I collected a lot of startup gigs (business analysis, content strategy), odd jobs (brand ambassador for Canon, blogshop modeling, unowned channel engagement), and side projects early on. That's how I figured out what I actually liked doing: analysis, closing deals, and meeting people from all walks of life and getting them to talk. Even with a full-time job, I was always experimenting with something. I'd rather fail than not try at all.</p>
+          </div>
+          <div class="chapter-photos photos-3">
+            <figure class="ph" style="--tilt:-4deg; --i:0"><img src="assets/about/early-houndstooth.jpg" width="700" height="726" loading="lazy" alt="Teenage Alexa modelling a white top and houndstooth skirt against a white backdrop"></figure>
+            <figure class="ph" style="--tilt:3deg; --i:1"><img src="assets/about/early-article.jpg" width="1118" height="1108" loading="lazy" alt="An article Alexa wrote in 2017: 3 Restaurants in Southeast Asia That Are Killing It on Social Media"></figure>
+            <figure class="ph" style="--tilt:-2deg; --i:2"><img src="assets/about/early-carshoot.jpg" width="814" height="516" loading="lazy" alt="Photos from a shoot of Alexa posing with a red car"></figure>
+          </div>
+        </div>
+      </section>
 
-          <p>While volunteering at a startup bootcamp, a mentor introduced me to a computer science student and a medical student at my college. The three of us <strong class="marker">co-founded EyeCU</strong>, an augmented reality game that simulates glaucoma, and took it from 0 to 1 on iOS and Android. It was used at events to engage the public, especially underprivileged communities and seniors, and to encourage regular eye screening. I ran the business operations: partnerships, the pitch book and website, and fundraising for campaigns. We were featured in <a href="https://www.zaobao.com.sg/zlifestyle/trending/story20181017-899700" target="_blank" rel="noopener">Zaobao</a> and published papers in medical journals like <a href="https://innovations.bmj.com/content/7/2/278" target="_blank" rel="noopener">BMJ Innovations</a>. We moved on with our full-time careers upon graduating.</p>
-
-          <div class="about-photos">
-            <figure>
-              <img src="assets/eyecu-app.webp" alt="A hand holding a phone running the EyeCU augmented reality game, with glaucoma-like blotches over the camera view" loading="lazy">
+      <section class="chapter" aria-labelledby="ch2">
+        <div class="container chapter-inner">
+          <div class="chapter-text">
+            <h2 class="chapter-label" id="ch2"><span class="chapter-num">Chapter 2</span> EyeCU</h2>
+            <p>While volunteering at a startup bootcamp, a mentor introduced me to a computer science student and a medical student at my college. The three of us <strong class="marker">co-founded EyeCU</strong>, an augmented reality game that simulates glaucoma, and took it from 0 to 1 on iOS and Android. It was used at events to engage the public, especially underprivileged communities and seniors, and to encourage regular eye screening. I ran the business operations: partnerships, the pitch book and website, and fundraising for campaigns. We were featured in <a href="https://www.zaobao.com.sg/zlifestyle/trending/story20181017-899700" target="_blank" rel="noopener">Zaobao</a> and published papers in medical journals like <a href="https://innovations.bmj.com/content/7/2/278" target="_blank" rel="noopener">BMJ Innovations</a>. We moved on with our full-time careers upon graduating.</p>
+          </div>
+          <div class="chapter-photos photos-2">
+            <figure class="ph" style="--tilt:-3deg; --i:0">
+              <img src="assets/eyecu-app.webp" loading="lazy" alt="A hand holding a phone running the EyeCU augmented reality game, with glaucoma-like blotches over the camera view">
               <figcaption>EyeCU in action. Photo: Zaobao</figcaption>
             </figure>
-            <figure>
-              <img src="assets/eyecu-team.webp" alt="Alexa and her two EyeCU co-founders smiling, each making a circle over one eye with their fingers" loading="lazy">
+            <figure class="ph" style="--tilt:3deg; --i:1">
+              <img src="assets/eyecu-team.webp" loading="lazy" alt="Alexa and her two EyeCU co-founders smiling, each making a circle over one eye with their fingers">
               <figcaption>The EyeCU co-founders</figcaption>
             </figure>
           </div>
+        </div>
+      </section>
 
-          <p>After graduating, I went into <strong class="marker">strategy consulting</strong> because I wanted to understand how executives think and see more of the world. I worked on go-to-market and change management engagements for Telco, Media &amp; Tech companies across APAC and the Middle East.</p>
+      <section class="chapter" aria-labelledby="ch3">
+        <div class="container chapter-inner">
+          <div class="chapter-text">
+            <h2 class="chapter-label" id="ch3"><span class="chapter-num">Chapter 3</span> Consulting</h2>
+            <p>After graduating, I went into <strong class="marker">strategy consulting</strong> because I wanted to understand how executives think and see more of the world. I worked on go-to-market and change management engagements for Telco, Media &amp; Tech companies across APAC and the Middle East. I travelled to 8+ countries in the Middle East by myself in this period while staffed in Saudi Arabia.</p>
+          </div>
+          <div class="chapter-photos photos-3">
+            <figure class="ph" style="--tilt:3deg; --i:0"><img src="assets/about/mideast-robe.jpg" width="768" height="1024" loading="lazy" alt="Alexa trying on a green and gold robe in a shop"></figure>
+            <figure class="ph" style="--tilt:-3deg; --i:1"><img src="assets/about/mideast-camel.jpg" width="1280" height="960" loading="lazy" alt="Alexa taking a selfie next to a grazing camel"></figure>
+            <figure class="ph" style="--tilt:2deg; --i:2"><img src="assets/about/mideast-petra.jpg" width="960" height="1280" loading="lazy" alt="Alexa standing in front of red rock cliffs carved with an ancient theatre"></figure>
+          </div>
+        </div>
+      </section>
 
-          <p>When I was ready for a steeper learning curve, I moved to New York to <strong class="marker">analyze public equities</strong> because I wanted to understand how investors think. (They don't think like operators!) Changing industry and geography at the same time was hard, which is exactly why I wanted to do it.</p>
+      <section class="chapter" aria-labelledby="ch4">
+        <div class="container chapter-inner">
+          <div class="chapter-text">
+            <h2 class="chapter-label" id="ch4"><span class="chapter-num">Chapter 4</span> New York</h2>
+            <p>When I was ready for a steeper learning curve, I moved to New York to <strong class="marker">analyze public equities</strong> because I wanted to understand how investors think. (They don't think like operators!) Changing industry and geography at the same time was hard, which is exactly why I wanted to do it.</p>
+          </div>
+          <div class="chapter-photos photos-2">
+            <figure class="ph" style="--tilt:-3deg; --i:0"><img src="assets/about/ny-nyu.jpg" width="1050" height="1400" loading="lazy" alt="Alexa smiling on the steps outside NYU, holding a green drink"></figure>
+            <figure class="ph" style="--tilt:3deg; --i:1"><img src="assets/about/ny-event.jpg" width="934" height="1400" loading="lazy" alt="Alexa mid-conversation at an event, holding a glass of water"></figure>
+          </div>
+        </div>
+      </section>
 
-          <p>Today I'm a <strong class="marker">BizOps Manager at a Series C insurtech</strong>, because I wanted to own outcomes and get my hands dirty again.</p>
+      <section class="chapter" aria-labelledby="ch5">
+        <div class="container chapter-inner">
+          <div class="chapter-text">
+            <h2 class="chapter-label" id="ch5"><span class="chapter-num">Chapter 5</span> Today</h2>
+            <p>Today I'm still in New York, now as a <strong class="marker">BizOps Manager at a Series C insurtech</strong>, because I wanted to own outcomes and get my hands dirty again.</p>
+          </div>
+          <div class="chapter-photos photos-1">
+            <figure class="ph" style="--tilt:-2deg; --i:0"><img src="assets/about/today-tree.jpg" width="1050" height="1400" loading="lazy" alt="Alexa pointing up at a huge lit-up Christmas tree at night"></figure>
+          </div>
+        </div>
+      </section>
 
-          <p>Also: ex-reporter and photographer with a soft spot for vintage prints. I get people to tell me how they really live, first for quality-of-life stories, now for business problems. Call it user interviews with a reporter's ear. Open to projects that light me up.</p>
+      <section class="chapter" aria-labelledby="ch6">
+        <div class="container chapter-inner chapter-inner--solo">
+          <div class="chapter-text">
+            <h2 class="chapter-label" id="ch6"><span class="chapter-num">Chapter 6</span> One more thing</h2>
+            <p>Also: ex-reporter and photographer with a soft spot for vintage prints. I get people to tell me how they really live, first for quality-of-life stories, now for business problems. Call it user interviews with a reporter's ear. Open to projects that light me up.</p>
+          </div>
+        </div>
+      </section>
 
+      <section class="chapter chapter--closing" aria-label="Get to know me">
+        <div class="container">
           <figure class="collage">
             <div class="collage-frame"><img src="assets/collage.jpg" width="1125" height="2000" loading="lazy" alt="Collage of seven moments: a painting of a giant red foot on a beach, a signed book inscription, Alexa at dinner, Alexa laughing in a film-grain photo, Alexa in boxing gloves at a Muay Thai gym with an inset of a museum miniature portrait, and Alexa in a yellow dress at a farm"></div>
             <figcaption>
@@ -84,21 +196,17 @@
               <a class="collage-link" href="https://book.alexaonghy.com" target="_blank" rel="noopener">Flip through my commonplace book <span aria-hidden="true">→</span><span class="visually-hidden"> (opens in a new tab)</span></a>
             </figcaption>
           </figure>
-        </div>
-      </div>
-    </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="reach-out">
-          <div>
-            <h2>If you reach out</h2>
-            <p>I'd love for the conversation to center on ideas. Get in touch if you think we could learn from each other, especially if you do something completely different from me.</p>
+          <div class="reach-out">
+            <div>
+              <h2>If you reach out</h2>
+              <p>I'd love for the conversation to center on ideas. Get in touch if you think we could learn from each other, especially if you do something completely different from me.</p>
+            </div>
+            <a class="btn" href="contact.html">Say hi <span class="arrow" aria-hidden="true">→</span></a>
           </div>
-          <a class="btn" href="contact.html">Say hi <span class="arrow" aria-hidden="true">→</span></a>
         </div>
-      </div>
-    </section>
+      </section>
+    </article>
   </main>
 
   <footer class="site-footer">
@@ -115,5 +223,6 @@
   </footer>
 
   <script src="js/main.js?v=4"></script>
+  <script src="js/about.js?v=1"></script>
 </body>
 </html>
