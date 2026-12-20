@@ -55,7 +55,7 @@ html[data-about-view="text"] .about-entry { display: none; }
   position: relative;
   display: flex;
   align-items: flex-end;
-  height: clamp(220px, 24vw, 300px);
+  aspect-ratio: 1;
   border-radius: 20px;
   overflow: hidden;
   text-decoration: none;
@@ -110,7 +110,7 @@ html[data-about-view="text"] .about-entry { display: none; }
 
 @media (max-width: 560px) {
   .choices { grid-template-columns: 1fr; }
-  .choice { height: 190px; }
+  .choice { aspect-ratio: 5 / 4; }
 }
 
 /* ---------- Pinned switch ---------- */
