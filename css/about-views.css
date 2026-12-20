@@ -185,24 +185,25 @@ html:not([data-about-view="story"]) .chapter--closing .container { max-width: 84
 html:not([data-about-view="story"]) .chapter-photos {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 14px;
+  justify-content: center;
   margin: 4px 0 12px;
 }
 
 html:not([data-about-view="story"]) .ph img {
   width: auto;
-  height: 170px;
+  height: 230px;
   border-radius: 12px;
   object-fit: cover;
 }
 
-html:not([data-about-view="story"]) .ph figcaption { max-width: 260px; }
+html:not([data-about-view="story"]) .ph figcaption { max-width: 340px; text-align: center; }
 
 html:not([data-about-view="story"]) .chapter--closing { padding: 32px 0 clamp(48px, 7vw, 80px); }
 html:not([data-about-view="story"]) .chapter--closing .collage { margin-top: 0; }
 
 @media (max-width: 560px) {
-  html:not([data-about-view="story"]) .ph img { height: 120px; }
+  html:not([data-about-view="story"]) .ph img { height: 150px; }
 }
 
 /* ---------- Scroll the story ---------- */
