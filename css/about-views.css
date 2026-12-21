@@ -550,14 +550,14 @@ html[data-about-view="story"] .chapter--closing { min-height: 0; }
 }
 
 /* Chapter 6 layout: collage + its title on the left, text + reporter print on the right */
-html[data-about-view="story"] .chapter-inner--frames { grid-template-columns: auto minmax(0, 1fr); }
-html[data-about-view="story"] .frames-left { display: block; order: -1; width: clamp(220px, 22vw, 290px); max-width: none; margin: 0; }
-html[data-about-view="story"] .frames-left .frames-note { margin-top: 18px; }
-html[data-about-view="story"] .frames-right { display: block; width: clamp(180px, 16vw, 230px); max-width: none; margin: 28px 0 0 auto; }
-html:not([data-about-view="story"]) .frames-left { flex-direction: column; align-items: center; }
-html:not([data-about-view="story"]) .frames-left .frames-note { align-items: center; text-align: center; margin-top: 4px; }
+html[data-about-view="story"] .chapter-inner--frames { grid-template-columns: minmax(0, 1fr) auto; }
+html[data-about-view="story"] .frames-side { display: block; order: 1; width: clamp(220px, 22vw, 290px); max-width: none; margin: 0; }
+html[data-about-view="story"] .frames-side .frames-note { margin-top: 18px; }
+html[data-about-view="story"] .frames-right { display: block; width: clamp(180px, 16vw, 230px); max-width: none; margin: 28px 0 0 12%; }
+html:not([data-about-view="story"]) .frames-side { flex-direction: column; align-items: center; }
+html:not([data-about-view="story"]) .frames-side .frames-note { align-items: center; text-align: center; margin-top: 4px; }
 @media (max-width: 820px) {
   html[data-about-view="story"] .chapter-inner--frames { grid-template-columns: 1fr; }
-  html[data-about-view="story"] .frames-left { width: 240px; margin: 0 auto; }
+  html[data-about-view="story"] .chapter .frames-side { order: 1; width: 240px; margin: 0 auto; }
   html[data-about-view="story"] .frames-right { width: 200px; margin: 24px auto 0; }
 }
