@@ -561,3 +561,8 @@ html:not([data-about-view="story"]) .frames-side .frames-note { align-items: cen
   html[data-about-view="story"] .chapter .frames-side { order: 1; width: 240px; margin: 0 auto; }
   html[data-about-view="story"] .frames-right { width: 200px; margin: 24px auto 0; }
 }
+
+/* Long chapter titles wrap in the rail instead of running into the page */
+@media (min-width: 900px) {
+  .rail-title { max-width: 150px; }
+}
