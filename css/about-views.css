@@ -208,7 +208,7 @@ html:not([data-about-view="story"]) .chapter--closing .collage { margin-top: 0; 
 
 /* ---------- Scroll the story ---------- */
 
-html[data-about-view="story"] { scroll-snap-type: y proximity; }
+/* No snap scrolling: it hid the menu at the top and fought finger scrolling */
 
 html[data-about-view="story"] .chapter {
   min-height: 100vh;
@@ -216,7 +216,7 @@ html[data-about-view="story"] .chapter {
   display: flex;
   align-items: center;
   padding: 72px 0;
-  scroll-snap-align: start;
+
 }
 
 html[data-about-view="story"] .chapter--cover {
