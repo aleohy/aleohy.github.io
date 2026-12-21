@@ -495,3 +495,39 @@ html:not([data-about-view="story"]) .chapter--cover .hello-photo { width: clamp(
   .hello-top { grid-template-columns: 1fr; gap: 20px; }
   .hello-photo { order: -1; width: 180px !important; box-shadow: 7px 7px 0 var(--accent); }
 }
+
+/* ---------- Phones and tablets: no snap scrolling (it fought finger scrolling) ---------- */
+@media (max-width: 900px), (pointer: coarse) {
+  html[data-about-view="story"] { scroll-snap-type: none; }
+  html[data-about-view="story"] .chapter { scroll-snap-align: none; }
+}
+
+/* ---------- Smaller type so everything fits ---------- */
+.entry-copy .page-title { font-size: clamp(36px, 4.6vw, 64px); }
+.entry-sub { font-size: 17px; }
+.story p { font-size: 16px; }
+html[data-about-view="story"] .chapter--cover .page-title { font-size: clamp(40px, 5vw, 76px); }
+html[data-about-view="story"] .chapter-text p { font-size: clamp(15px, 1.2vw, 17px); }
+html[data-about-view="story"] .chapter-inner--solo .chapter-text p { font-size: clamp(21px, 2.3vw, 30px); }
+html[data-about-view="story"] .ph figcaption { font-size: 17px; }
+.reach-out h2 { font-size: clamp(22px, 2.4vw, 30px); }
+.reach-out p { font-size: 16px; }
+
+@media (max-width: 560px) {
+  .entry-copy .page-title,
+  html[data-about-view="story"] .chapter--cover .page-title { font-size: 36px; }
+  html:not([data-about-view="story"]) .chapter--cover .page-title { font-size: 34px; }
+  .entry-sub, html[data-about-view="story"] .chapter--cover .path-note { font-size: 15px; }
+  .story p, html[data-about-view="story"] .chapter-text p { font-size: 15px; line-height: 1.6; }
+  html[data-about-view="story"] .chapter-inner--solo .chapter-text p { font-size: 20px; }
+  html[data-about-view="story"] .chapter-label { font-size: 12px; margin-bottom: 12px; }
+  html[data-about-view="story"] .chapter { min-height: 0; padding: 44px 0; }
+  html[data-about-view="story"] .chapter--cover { min-height: calc(100svh - 120px); }
+  html[data-about-view="story"] .chapter-inner { gap: 24px; }
+  html[data-about-view="story"] .chapter .chapter-photos { max-width: 300px; }
+  html[data-about-view="story"] .ph figcaption { font-size: 15px; }
+  .entry-ask { font-size: 18px; }
+  .choice-label { font-size: 20px; }
+  .reach-out h2 { font-size: 22px; }
+  .reach-out p { font-size: 15px; }
+}
