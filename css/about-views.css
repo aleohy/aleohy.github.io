@@ -531,3 +531,14 @@ html[data-about-view="story"] .ph figcaption { font-size: 17px; }
   .reach-out h2 { font-size: 22px; }
   .reach-out p { font-size: 15px; }
 }
+
+/* Chapter 6: the reporter line, in serif, beside a photo */
+html[data-about-view="story"] .chapter-inner--quote .chapter-text p {
+  font-family: var(--font-serif);
+  font-size: clamp(19px, 1.8vw, 24px);
+  line-height: 1.4;
+  color: var(--ink);
+}
+@media (max-width: 560px) {
+  html[data-about-view="story"] .chapter-inner--quote .chapter-text p { font-size: 18px; }
+}
